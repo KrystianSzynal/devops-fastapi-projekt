@@ -1,8 +1,12 @@
 import os
 
-from fastapi import FastAPI
+import fastapi
+from azure.monitor.opentelemetry import configure_azure_monitor
 
-app = FastAPI(title="Projekt Zaliczeniowy DevOps")
+if os.getenv("APPLICATIONINSIGHTS_CONNECTION_STRING"):
+    configure_azure_monitor()
+
+app = fastapi.FastAPI(title="Projekt Zaliczeniowy DevOps")
 
 PRODUCTS = [
     {"id": 1, "name": "Klawiatura mechaniczna", "price": 299.0},
